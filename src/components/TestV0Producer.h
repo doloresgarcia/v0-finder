@@ -25,9 +25,9 @@ struct TestV0Producer final
   edm4hep::TrackCollection operator()() const override;
 
   // ── Properties ──────────────────────────────────────────────────────────────
-  Gaudi::Property<std::string> m_outputCollection{
-      this, "OutputCollection", "SiTracks",
-      "Name of the output track collection in the event store"};
+  // Note: OutputCollection is already registered by k4FWCore::Producer as a
+  // DataObjIDVector property via KeyValues("OutputCollection", {"SiTracks"})
+  // in the constructor. Do not re-declare it here.
   Gaudi::Property<int> m_nDecays{
       this, "NDecays", 100,
       "Number of K0s decays per event (equal number of Lambda decays added)"};

@@ -22,7 +22,8 @@ namespace {
 TestV0Producer::TestV0Producer(const std::string& name, ISvcLocator* svcLoc)
     : k4FWCore::Producer<edm4hep::TrackCollection()>(
           name, svcLoc,
-          KeyValues("OutputCollection", {"SiTracks"})),
+          {},
+          {KeyValues("OutputCollection", {"SiTracks"})}),
       m_rng(std::random_device{}()) {}
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -111,9 +112,8 @@ static void makeTrack(edm4hep::TrackCollection& col,
   ts.tanLambda  = static_cast<float>(pz / pT);
   // omega = -chargeSign * 0.3*B / pT  (negative omega = positive charge)
   ts.omega      = static_cast<float>(-chargeSign * kC * kBField / pT);
-  ts.d0         = static_cast<float>(uniD0(rng));
-  ts.z0         = 0.0f;
-  ts.time       = 0.0f;
+  ts.D0         = static_cast<float>(uniD0(rng));
+  ts.Z0         = 0.0f;
   // covMatrix left at zero (default)
 
   auto track = col.create();

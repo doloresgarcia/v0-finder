@@ -9,7 +9,7 @@ histSvc.Output = ["output DATAFILE='v0_output.root' OPT='RECREATE'"]
 
 # ── TestV0Producer ────────────────────────────────────────────────────────────
 producer = TestV0Producer("TestV0Producer")
-producer.OutputCollection = "SiTracks"
+producer.OutputCollection = ["SiTracks"]
 producer.NDecays = 100          # 100 K0s + 100 Lambda per event
 
 # ── V0Finder ──────────────────────────────────────────────────────────────────

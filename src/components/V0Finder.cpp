@@ -114,7 +114,7 @@ StatusCode V0Finder::execute(const EventContext& /*ctx*/) const {
       if (qi * qj > 0) continue; // same sign → skip
 
       // ── DCA cut (2D transverse approximation: |d0_i - d0_j|) ─────────────
-      float dca = std::abs(tsi.d0 - tsj.d0);
+      float dca = std::abs(tsi.D0 - tsj.D0);
       if (dca >= m_maxDCA) continue;
 
       // ── Squared magnitudes ────────────────────────────────────────────────

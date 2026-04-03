@@ -45,10 +45,12 @@ private:
       "Half-width of the invariant-mass window [MeV] around K0s or Lambda"};
 
   // ── Data handles (keys initialised from property values) ──────────────────
-  DataHandle<edm4hep::TrackCollection> m_inputHandle{
-      m_inputCollection, Gaudi::DataHandle::Reader, this};
-  DataHandle<edm4hep::ReconstructedParticleCollection> m_outputHandle{
-      m_outputCollection, Gaudi::DataHandle::Writer, this};
+  // Declared mutable because execute() is const but DataHandle::get() and
+  // createAndPut() are non-const methods.
+  mutable k4FWCore::DataHandle<edm4hep::TrackCollection> m_inputHandle{
+      m_inputCollection.value(), Gaudi::DataHandle::Reader, this};
+  mutable k4FWCore::DataHandle<edm4hep::ReconstructedParticleCollection> m_outputHandle{
+      m_outputCollection.value(), Gaudi::DataHandle::Writer, this};
 
   // ── Services and histograms ────────────────────────────────────────────────
   // Declared mutable because execute() is const but fills histograms.
