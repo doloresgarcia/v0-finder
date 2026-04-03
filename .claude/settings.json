@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "Read(**)",
+      "Read(/afs/cern.ch/work/m/mgarciam/private/GaudiFactory/src/**)",
+      "Glob(**)",
+      "Grep(**)",
+      "Write(**)",
+      "Edit(**)",
+      "MultiEdit(**)"
+    ]
+  }
+}
