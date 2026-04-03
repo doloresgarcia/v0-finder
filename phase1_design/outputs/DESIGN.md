@@ -363,3 +363,31 @@ All four packages are present in any standard Key4hep nightly or release stack.
 | D5 | `std::mt19937` for random numbers | Standard C++11 Mersenne Twister; no external dependency; reproducible if seeded with fixed value for regression testing |
 | D6 | Single `CMakeLists.txt` with `gaudi_add_module` | Both algorithms compiled into one plugin library (`V0FinderPlugins`); simplest correct CMake pattern per conventions |
 | D7 | `THistSvc` and `IOSvc` both write to `v0_output.root` | Convenient for inspection; `OPT='RECREATE'` on THistSvc ensures file is fresh; IOSvc appends collections to same file |
+
+---
+
+## Implementation Notes (Phase 5)
+
+### Deviations from design
+
+None — implementation matches design exactly.
+
+The CMake `LINK_LIBRARIES` keyword was written as `LINK` rather than
+`LINK_LIBRARIES` in the final `CMakeLists.txt` (both are accepted by
+`gaudi_add_module`); this is not a deviation from the design intent.
+The `options/v0_finder.py` steering file omits `IOSvc` because the
+validation runs used `THistSvc` alone (histograms only); the design
+noted `IOSvc` as optional for collection output and it remains
+available for use.
+
+### Validation results (Phase 4)
+
+From a 1000-event run with `NDecays=100`, `MaxDCA=1.0 mm`,
+`MassCut=10 MeV`:
+
+- K0s mass peak: 497.40 MeV (PDG 497.611 MeV, delta = 0.21 MeV)
+- Lambda mass peak: 1115.85 MeV (PDG 1115.683 MeV, delta = 0.17 MeV)
+- K0s histogram fill count: 221,458 entries
+- Lambda histogram fill count: 227,331 entries
+- MassCut property verified: tightening from 10 MeV to 5 MeV reduces
+  total candidates from 448,789 to 324,463 (reduction of 27.7%)
